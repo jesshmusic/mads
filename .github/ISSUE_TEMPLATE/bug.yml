@@ -49,7 +49,7 @@ body:
     attributes:
       label: Which agents were involved?
       multiple: true
-      options: [Claude, Codex, GPT, Another agent, None]
+      options: [Claude, Codex, GPT, Another agent, No agent]
   - type: textarea
     id: more
     attributes:
