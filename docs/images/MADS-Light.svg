@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="100%" height="100%" viewBox="0 0 1000 1000" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;">
+    <title>MADS</title>
+    <style>
+    @keyframes raiseBrow {
+      0%,54%,58%,100% { transform:translateY(0); }
+      54.8%,56.9% { transform:translateY(-9px); }
+    }
+    #brow-lift { animation:raiseBrow 37s ease-in-out infinite; }
+    @keyframes glance {
+      0%,12%,14.9%,67%,69.35%,100% { transform:translateX(0); }
+      12.45%,14.25% { transform:translateX(-16px); }
+      67.5%,68.7% { transform:translateX(16px); }
+    }
+    @keyframes warmth {
+      0%,37%,46%,100% { opacity:0; }
+      41% { opacity:1; }
+    }
+    @keyframes blink {
+      0%,13.5%,14.35%,85%,85.85%,100% { d:path("M676.357,483.175C597.111,553.272 418.536,557.047 324.642,483.175L324.642,469.976C451.949,398.108 568.792,402.691 676.357,469.976L676.357,483.175ZM628.522,474.323C536.363,420.811 460.733,421.64 368.27,474.323C460.624,531.014 534.17,533.129 628.522,474.323Z"); }
+      13.8%,13.9%,85.3%,85.4% { d:path("M676.357,483.175C597.111,553.272 418.536,557.047 324.642,483.175L324.642,469.976C418.536,530.047 597.111,526.272 676.357,469.976L676.357,483.175ZM628.522,474.323C534.17,533.129 460.624,531.014 368.27,474.323C460.624,531.014 534.17,533.129 628.522,474.323Z"); }
+    }
+    @keyframes aperture {
+      0%,13.5%,14.35%,85%,85.85%,100% { d:path("M628.522,474.323C536.363,420.811 460.733,421.64 368.27,474.323C460.624,531.014 534.17,533.129 628.522,474.323Z"); }
+      13.8%,13.9%,85.3%,85.4% { d:path("M628.522,474.323C534.17,533.129 460.624,531.014 368.27,474.323C460.624,531.014 534.17,533.129 628.522,474.323Z"); }
+    }
+    #eye-gaze { transform-origin:0 0; animation:glance 37s ease-in-out infinite; }
+    #eye-glow { animation:warmth 37s ease-in-out infinite; }
+    @supports (d:path("M0 0L1 1")) {
+      #eye-lids { animation:blink 37s cubic-bezier(.4,0,.3,1) infinite; }
+      #eye-opening { animation:aperture 37s cubic-bezier(.4,0,.3,1) infinite; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      #brow-lift, #eye-gaze, #eye-glow, #eye-lids, #eye-opening { animation:none; }
+    }
+    </style>
+    <defs>
+      <clipPath id="eye-clip" clipPathUnits="userSpaceOnUse">
+        <path id="eye-opening" transform="matrix(0.549451,0,0,0.549451,-22.725275,-1.648352)" d="M628.522,474.323C536.363,420.811 460.733,421.64 368.27,474.323C460.624,531.014 534.17,533.129 628.522,474.323Z"/>
+      </clipPath>
+      <radialGradient id="halo" color="#FFB45D">
+        <stop stop-color="currentColor" offset="0" stop-opacity=".65"/>
+        <stop stop-color="currentColor" offset=".48" stop-opacity=".44"/>
+        <stop stop-color="currentColor" offset="1" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g id="emblem" transform="matrix(1.82,0,0,1.82,41.36,3)">
+        <path id="triangle-ground" fill="#191E28" d="M250.5 29 L475 385.5 L30 385.5 Z"/>
+        <path d="M145.54,198.5L250.5,26.9L357.37,198.5C348.398,194.082 339.058,190.77 329.5,188.11L250.5,81.17L173.32,187.5C164.667,190.084 155.962,192.973 145.54,198.5Z" style="fill:url(#_Linear1);"/>
+        <path d="M363.67,243.5C366.666,236.06 368.679,228.128 370.5,220.1L477.16,386.5L266.5,386.25C271.464,380.321 275.696,375.071 279.5,369.74L428.5,362.19L429.35,361.5L363.67,243.5Z" style="fill:url(#_Linear2);"/>
+        <path d="M132.26,220.5L132.5,220.11C132.164,223.077 134.508,230.158 140.03,242.5L75.18,361.5L224.5,369.5C228.36,375.862 233.088,381.787 237.5,386.39L27.75,386.5L132.26,220.5Z" style="fill:url(#_Linear3);"/>
+        <ellipse id="eye-glow" cx="252" cy="258" rx="64" ry="41" opacity="0" fill="url(#halo)"/>
+        <g clip-path="url(#eye-clip)">
+          <g id="eye-gaze">
+            <g id="Pupil" transform="matrix(0.69987,0,0,0.69987,-120.618712,-81.691832)">
+            <circle cx="532.412" cy="484.702" r="34.568" style="fill:white;"/>
+        </g>
+          </g>
+        </g>
+        <g id="Eye" transform="matrix(0.549451,0,0,0.549451,-22.725275,-1.648352)">
+            <path id="eye-lids" d="M676.357,483.175C597.111,553.272 418.536,557.047 324.642,483.175L324.642,469.976C451.949,398.108 568.792,402.691 676.357,469.976L676.357,483.175ZM628.522,474.323C536.363,420.811 460.733,421.64 368.27,474.323C460.624,531.014 534.17,533.129 628.522,474.323Z" style="fill:white;"/>
+        </g>
+        <g id="eye-tail-cap" transform="matrix(0.549451,0,0,0.549451,-23.151913,-5.731371)">
+            <path d="M589.429,528.857C579.01,537.235 578.816,545.693 591.282,554.076C592.081,554.616 592.34,555.674 591.879,556.522C568.833,598.895 581.003,621.162 632.571,616.532C625.547,627.024 598.795,637.228 580.034,635.449C555.848,616.797 560.681,580.32 572.482,539.561C572.677,538.889 572.474,538.165 571.959,537.692C571.853,537.594 571.737,537.511 571.614,537.442C575.545,536.352 580.67,533.198 583.726,532.179C587.067,531.065 586.936,530.269 589.429,528.857Z" style="fill:white;"/>
+        </g>
+        <g id="eye-tail-joint" transform="matrix(0.549451,0,0,0.549451,-22.725275,-1.648352)">
+            <path d="M571.614,537.442C571.143,537.177 570.571,537.13 570.053,537.329L589.683,528.655C589.598,528.722 589.513,528.79 589.429,528.857C586.936,530.269 587.067,531.065 583.726,532.179C580.67,533.198 575.545,536.352 571.614,537.442Z" style="fill:white;"/>
+        </g>
+        <g id="eye-tail" transform="matrix(0.261643,0,0,0.261643,214.217042,323.552191)">
+            <path d="M-8.785,-15.331C-2.367,-11.751 -0.629,-5.781 -0.326,-4.74C0.309,-2.56 0.545,-0.215 0.305,2.043C-0.137,6.202 -2.686,10.598 -3.081,11.279C-4.541,13.796 -4.508,14.656 -5.199,15.87C-6.531,18.209 5.325,23.932 11.464,11.739C14.335,6.039 18.186,-11.817 5.452,-25.671C-0.004,-31.607 -5.889,-33.323 -7.027,-33.655C-17.595,-36.737 -37.259,-35.082 -50.682,-20.179C-64.003,-5.389 -66.944,17.181 -63.814,30.98C-59.002,52.192 -42.716,63.696 -32.839,68.623C-16.139,76.952 4.584,77.856 21.205,72.77C40.096,66.991 57.601,55.499 76.853,39.975C127.431,-0.805 199.435,-82.176 262.468,-155.604C265.354,-158.966 270.671,-161.179 271.466,-161.51C272.972,-162.137 281.703,-165.771 291.845,-161.868C291.88,-161.855 300.718,-156.273 300.729,-156.258C302.75,-153.321 305.371,-150.715 306.787,-147.442C307.434,-145.946 311.164,-137.326 307.145,-127.063C306.832,-126.264 304.856,-121.218 301.385,-118.024C191.178,-16.6 112.016,49.498 60.949,75.435C52.328,79.814 2.798,107.958 -44.757,79.52C-52.886,74.659 -83.601,54.481 -79.764,12.14C-75.89,-30.605 -44.569,-52.816 -13.397,-52.055C6.301,-51.574 28.197,-38.736 35.2,-11.571C40.093,7.411 36.731,33.253 14.391,44.234C-10.889,56.659 -42.535,39.117 -38.087,7.374C-37.062,0.06 -34.69,-4.778 -34.208,-5.762C-33.568,-7.067 -32.875,-8.328 -32.871,-8.334C-31.395,-10.146 -30.163,-12.223 -28.337,-13.681C-27.502,-14.349 -22.688,-18.194 -15.499,-17.419C-14.939,-17.359 -11.818,-17.023 -8.785,-15.331Z" style="fill:white;"/>
+        </g>
+        <g id="eye-brow" transform="matrix(1.194107,0,0,1.194107,-47.500171,-35.378786)">
+            <path id="brow-lift" d="M178.739,217.159C223.348,191.368 273.918,190.843 324.5,216.128L331.963,216.238L331.963,225.04L323.604,225.04C276.074,204.058 225.88,203.915 178.751,225.04L170.127,225.04L170.127,217.692L178.739,217.159Z" style="fill:white;"/>
+        </g>
+    </g>
+    <g id="wordmark" transform="matrix(1,0,0,1,-136,-65)">
+        <g>
+            <path d="M200,1003L200,912L203,912L277,985L352,912L355,912L355,1003M454,1003L522,912L525,912L593,1003M701,912L783,912C839,912 839,998 783,998L701,998L701,912ZM1070,912L956,912C925,912 925,953 956,953L1045,953C1078,953 1078,998 1045,998L932,998" style="fill:none;fill-rule:nonzero;stroke:#1D2330;stroke-width:10px;"/>
+        </g>
+        <g>
+            <circle cx="414" cy="954" r="10" style="fill:#1D2330;"/>
+            <circle cx="634" cy="954" r="10" style="fill:#1D2330;"/>
+            <circle cx="878" cy="954" r="10" style="fill:#1D2330;"/>
+        </g>
+    </g>
+    <defs>
+        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,172.53,-172.53,0,145.54,26.9)"><stop offset="0" style="stop-color:rgb(252,90,76);stop-opacity:1"/><stop offset="0.13" style="stop-color:rgb(253,91,76);stop-opacity:1"/><stop offset="0.5" style="stop-color:rgb(253,94,78);stop-opacity:1"/><stop offset="0.75" style="stop-color:rgb(253,94,78);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(252,95,79);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,167.83,-167.83,0,265.93,220.01)"><stop offset="0" style="stop-color:rgb(93,176,252);stop-opacity:1"/><stop offset="0.38" style="stop-color:rgb(94,173,252);stop-opacity:1"/><stop offset="0.5" style="stop-color:rgb(93,174,252);stop-opacity:1"/><stop offset="0.63" style="stop-color:rgb(92,173,252);stop-opacity:1"/><stop offset="0.75" style="stop-color:rgb(92,173,252);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(93,174,252);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear3" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,167.48,-167.48,0,27.75,220.11)"><stop offset="0" style="stop-color:rgb(46,204,148);stop-opacity:1"/><stop offset="0.13" style="stop-color:rgb(45,205,148);stop-opacity:1"/><stop offset="0.25" style="stop-color:rgb(44,204,149);stop-opacity:1"/><stop offset="0.38" style="stop-color:rgb(43,204,148);stop-opacity:1"/><stop offset="0.5" style="stop-color:rgb(43,204,148);stop-opacity:1"/><stop offset="0.63" style="stop-color:rgb(44,204,148);stop-opacity:1"/><stop offset="0.75" style="stop-color:rgb(44,204,149);stop-opacity:1"/><stop offset="0.88" style="stop-color:rgb(44,203,148);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(43,204,148);stop-opacity:1"/></linearGradient>
+    </defs>
+</svg>
+

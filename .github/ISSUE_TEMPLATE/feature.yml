@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an improvement or a new agent
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation and what gets in your way. This helps more than a finished solution.
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations: { required: true }
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you manage today?
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to work on it?
+      options: ["No, just suggesting", "Yes", "Yes, with some guidance"]
+    validations: { required: true }
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Before you send it
+      options:
+        - label: I looked for an existing request like this.
+          required: true
+        - label: I removed private details. Anyone can read this.
+          required: true
