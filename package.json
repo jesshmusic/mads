@@ -1,0 +1,26 @@
+{
+  "name": "multi-agent-studio",
+  "version": "0.2.4",
+  "private": true,
+  "description": "One local group chat for you and your coding agents.",
+  "type": "module",
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning apps/broker/src/main.ts",
+    "open": "node --disable-warning=ExperimentalWarning apps/broker/src/open.ts",
+    "build:web": "npm run build --workspace apps/web",
+    "dev:web": "npm run dev --workspace apps/web",
+    "test": "node --disable-warning=ExperimentalWarning --import ./apps/broker/test/helpers/memfs-hooks.mjs --test \"apps/broker/test/{,pro/}*.test.ts\" \"apps/web/*.test.{cjs,mjs}\" \"scripts/*.test.mjs\"",
+    "typecheck": "tsc -p apps/broker --noEmit && npm run typecheck --workspace apps/web"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "license": "Apache-2.0"
+}

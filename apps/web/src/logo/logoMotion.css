@@ -1,0 +1,49 @@
+/* Animated MADS logo. Theme: the dark artwork is the default; light draws a permanent dark triangle ground (the dark panel
+   color) and dark lettering. One inline SVG, no JavaScript theme state, so a theme change never shows the wrong art. */
+.mads-logo { display: block; overflow: visible; fill-rule: evenodd; clip-rule: evenodd; }
+/* The wide lettering needs some breathing room beside mixed-case headings. */
+.mads-wordmark svg { display: inline-block; height: max(10px, .91cap); width: auto; vertical-align: .02cap; }
+:is(h1, h2, .ant-modal-title) .mads-wordmark { margin-inline-start: .25em; }
+.mads-wordmark .ml-wm { stroke: currentColor; }
+.mads-logo .ml-ground { display: none; fill: var(--dark-panel, #1f2530); }
+.mads-logo .ml-wm { stroke: rgb(255, 247, 231); }
+.mads-logo .ml-dot { fill: rgb(255, 247, 231); }
+:root[data-theme="light"] .mads-logo .ml-ground { display: inline; }
+:root[data-theme="light"] .mads-logo .ml-wm { stroke: #1d2330; }
+:root[data-theme="light"] .mads-logo .ml-dot { fill: #1d2330; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .mads-logo .ml-ground { display: inline; }
+  :root:not([data-theme="dark"]) .mads-logo .ml-wm { stroke: #1d2330; }
+  :root:not([data-theme="dark"]) .mads-logo .ml-dot { fill: #1d2330; }
+}
+
+.mads-logo .ml-gaze { transform-origin: 0 0; }
+.mads-logo .ml-glow { opacity: 0; }
+
+@keyframes ml-glance-left { 0%, 100% { transform: translateX(0); } 16%, 78% { transform: translateX(-16px); } }
+@keyframes ml-glance-right { 0%, 100% { transform: translateX(0); } 16%, 78% { transform: translateX(16px); } }
+@keyframes ml-warmth { 0%, 100% { opacity: 0; } 44% { opacity: 1; } }
+@keyframes ml-brow { 0%, 100% { transform: translateY(0); } 20%, 72.5% { transform: translateY(-9px); } }
+.mads-logo.is-glance-left .ml-gaze { animation: ml-glance-left 1070ms ease-in-out; }
+.mads-logo.is-glance-right .ml-gaze { animation: ml-glance-right 1070ms ease-in-out; }
+.mads-logo.is-glow .ml-glow { animation: ml-warmth 3330ms ease-in-out; }
+.mads-logo.is-brow .ml-brow { animation: ml-brow 1480ms ease-in-out; }
+
+/* The blink morphs the lid and the clip that keeps the pupil inside the eye opening. Browsers without CSS path animation
+   (anything but Chromium, so not the desktop app) simply skip it. */
+@supports (d: path("M0 0L1 1")) {
+  @keyframes ml-blink {
+    0%, 100% { d: path("M676.357,483.175C597.111,553.272 418.536,557.047 324.642,483.175L324.642,469.976C451.949,398.108 568.792,402.691 676.357,469.976L676.357,483.175ZM628.522,474.323C536.363,420.811 460.733,421.64 368.27,474.323C460.624,531.014 534.17,533.129 628.522,474.323Z"); }
+    35%, 47% { d: path("M676.357,483.175C597.111,553.272 418.536,557.047 324.642,483.175L324.642,469.976C418.536,530.047 597.111,526.272 676.357,469.976L676.357,483.175ZM628.522,474.323C534.17,533.129 460.624,531.014 368.27,474.323C460.624,531.014 534.17,533.129 628.522,474.323Z"); }
+  }
+  @keyframes ml-aperture {
+    0%, 100% { d: path("M628.522,474.323C536.363,420.811 460.733,421.64 368.27,474.323C460.624,531.014 534.17,533.129 628.522,474.323Z"); }
+    35%, 47% { d: path("M628.522,474.323C534.17,533.129 460.624,531.014 368.27,474.323C460.624,531.014 534.17,533.129 628.522,474.323Z"); }
+  }
+  .mads-logo.is-blink .ml-lids { animation: ml-blink 315ms cubic-bezier(.4, 0, .3, 1); }
+  .mads-logo.is-blink .ml-opening { animation: ml-aperture 315ms cubic-bezier(.4, 0, .3, 1); }
+  /* Combined: the blink starts 555 ms into the glance. */
+  .mads-logo.is-blink-late .ml-lids { animation: ml-blink 315ms cubic-bezier(.4, 0, .3, 1) 555ms; }
+  .mads-logo.is-blink-late .ml-opening { animation: ml-aperture 315ms cubic-bezier(.4, 0, .3, 1) 555ms; }
+}
+@media (prefers-reduced-motion: reduce) { .mads-logo .ml-gaze, .mads-logo .ml-glow, .mads-logo .ml-brow, .mads-logo .ml-lids, .mads-logo .ml-opening { animation: none !important; } }

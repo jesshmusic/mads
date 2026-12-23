@@ -1,0 +1,202 @@
+/* Left sidebar (owner design pass, 2026-12-17). One place for the sidebar's layout and type; nothing elsewhere styles
+   .rail descendants except the narrow-window drawer in styles.css. Sizes scale with the text-size setting (--scale).
+   Icon buttons follow the app-wide bare-icon rule in styles.css: no fill, border or hover background; hover recolors. */
+
+.rail {
+  --s: var(--scale, 1);
+  --rail-pad: 12px; --section-gap: 16px;
+  --row: calc(32px * var(--s)); --conv-row: calc(30px * var(--s));
+  --nav-icon: calc(17px * var(--s));
+  min-width: 0; overflow: hidden auto; background: var(--bg); display: flex; flex-direction: column; container: rail / inline-size;
+  padding: 10px var(--rail-pad) 0;
+}
+.rail-toggle { display: none; }
+
+/* Brand: the existing MADS artwork, 80px wide, centered. */
+.workspace-top { position: relative; flex: none; display: grid; justify-items: center; align-items: start; background: transparent; }
+.workspace-top .app-back { position: absolute; top: 0; left: 0; z-index: 1; }
+.rail .app-back { border: 0; background: none; box-shadow: none; color: var(--muted); }
+.rail .app-back:enabled:is(:hover, :focus-visible) { color: var(--codex); }
+.rail .app-back:focus-visible { outline: 2px solid var(--codex); outline-offset: 0; }
+.rail .brand { padding: 0 0 10px; }
+.rail .brand .mads-logo { width: 68px; height: 68px; margin: 0 auto; }
+
+/* Main column: project, navigation, then the conversation list takes all remaining height. */
+.rail-main { flex: 1 1 0; min-height: fit-content; display: flex; flex-direction: column; }   /* fit-content: the list keeps its four-row floor and the sidebar scrolls */
+.rail-main > :not(.convs-wrap) { flex: none; }
+
+.rail .proj { min-width: 0; margin-bottom: 10px; }
+.rail .proj-wrap { display: block; }
+.rail .proj-name { width: 100%; font-size: calc(14px * var(--s)); font-weight: 500; letter-spacing: 0; text-transform: none; }
+.rail .proj-name .ant-select-selector { height: calc(34px * var(--s)) !important; }
+
+/* Navigation rows: one icon column, one label column, a subtle fill for the current view. */
+.rail .nav { display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--row); padding: 0 8px;
+  border: 0; border-radius: 6px; background: none; box-shadow: none; text-align: left; white-space: nowrap;
+  font-size: calc(14px * var(--s)); line-height: 1.2; color: var(--text); }
+.rail .nav svg { width: var(--nav-icon); height: var(--nav-icon); flex: none; margin: 0; color: var(--muted); }
+.rail .nav:is(:hover, :focus-visible) svg { color: var(--codex); }
+.rail .nav.on { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.rail .nav.on svg { color: var(--text); }
+.rail .chat-nav { display: grid; grid-template-columns: minmax(0, 1fr) var(--row); align-items: center; }
+.rail .chat-nav .new-conversation { display: grid; place-items: center; width: var(--row); height: var(--row); padding: 0; border-radius: 6px; }
+.rail .chat-nav .new-conversation svg { width: var(--nav-icon); height: var(--nav-icon); }
+
+/* Section headings. */
+.rail .section { display: flex; align-items: center; gap: 6px; margin: var(--section-gap) 0 6px; padding: 0 8px;
+  color: var(--muted); font-size: calc(11px * var(--s)); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+
+/* Conversations heading: count beside the title, Needs you shortcut, the view menu at the right. */
+.rail .conversation-heading { position: relative; container: session-head / inline-size; padding-inline: 0; gap: 4px; }
+@container session-head (min-width: 20em) and (max-width: 23em) { .needs-filter svg { display: none; } }
+@container session-head (width < 20em) { .needs-filter .needs-label { display: none; } }
+/* Only the word "Conversations" gives way on narrow rails; the count and both controls always keep their room. */
+.rail .conv-heading-title { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; }
+.rail .conv-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.rail .conversation-heading > :not(:first-child) { flex: none; }
+.rail .conv-count { flex: none; margin-left: 6px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.rail .needs-filter { display: inline-flex; align-items: center; gap: 3px; height: 24px; min-width: 24px; padding: 0 2px;
+  border: 0; background: none; box-shadow: none; color: var(--warn); font: inherit; font-weight: 600; letter-spacing: 0; text-transform: none; cursor: pointer; }
+.rail .needs-filter:is(:hover, :focus-visible) { color: color-mix(in srgb, var(--warn) 70%, var(--text)); }
+.rail .needs-filter[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.rail .conversation-heading .conv-view { height: 24px; min-width: 24px; padding: 2px; }
+
+/* Find a chat: a 32px field that opens the switcher (Ctrl+K). */
+.rail .conv-find { position: relative; display: flex; align-items: center; gap: 8px; width: 100%; height: calc(32px * var(--s));
+  margin: 0 0 6px; padding: 0 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); box-shadow: none;
+  color: var(--muted); font: inherit; font-size: calc(13px * var(--s)); text-align: left; cursor: pointer; }
+.rail .conv-find > svg { position: static; flex: none; color: var(--muted); }
+.rail .conv-find > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rail .conv-find:hover { border-color: color-mix(in srgb, var(--codex) 50%, var(--border)); }
+.rail .conv-find kbd { font: inherit; font-size: calc(11px * var(--s)); padding: 0 5px; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); background: var(--panel); }
+.rail .conv-filter-note { padding: 0 8px 4px; font-size: calc(12px * var(--s)); }
+
+/* The list: all remaining height. The 12px gap before Agents sits outside the scrolling area; a 12px fade shows only
+   while more rows are below. Scroll padding keeps keyboard-focused and selected rows clear of the pinned row and fade. */
+.rail .convs-wrap { position: relative; flex: 1 1 0; min-height: calc(var(--conv-row) * 4);   /* never fewer than four rows: the sidebar scrolls instead */
+  display: flex; flex-direction: column; margin-bottom: 12px; }
+.rail .convs-wrap::after { content: ''; position: absolute; left: 0; right: var(--conv-scrollbar, 0px); bottom: 0; height: 12px;
+  background: linear-gradient(to bottom, transparent, var(--panel)); pointer-events: none; opacity: 0; transition: opacity 120ms ease-out; }
+.rail .convs-wrap.more-below::after { opacity: 1; }
+.rail .convs { flex: 1 1 0; min-height: 0; margin: 0; padding: 0; list-style: none; overflow: hidden auto; overscroll-behavior: contain;
+  scroll-padding-bottom: 12px; }
+.rail .convs:has(> li.pin-first) { scroll-padding-top: var(--conv-row); }
+.rail .convs > .meta { padding: 6px 8px; }
+.rail .convs li { position: relative; }
+.rail .convs li.pin-first { position: sticky; top: 0; z-index: 1; background: var(--bg); box-shadow: 0 1px 0 var(--border); }
+.rail .convs li.menu-open { z-index: 3; }
+
+/* A row: marker column, title, optional task ID, last activity. One grid for every kind of chat. */
+.rail .conv { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto auto; align-items: center; column-gap: 6px;
+  width: 100%; min-height: var(--conv-row); padding: 0 8px; border: 0; border-radius: 6px; background: none; box-shadow: none;
+  text-align: left; font-size: calc(13px * var(--s)); line-height: 1.2; color: var(--text); }
+.rail .conv:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.rail .conv[aria-current] { background: color-mix(in srgb, var(--codex) 16%, transparent); box-shadow: inset 2px 0 var(--codex); }
+.rail .conv:focus-visible { outline: 2px solid var(--codex); outline-offset: -2px; }
+.rail .conv-title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rail .conv.unread .conv-title { font-weight: 700; }
+.rail .conv-mark { display: grid; place-items: center; width: 16px; color: var(--muted); }
+.rail .conv-mark svg { width: 16px; height: 16px; }
+.rail .conv-mark--needs { color: var(--warn); }
+.rail .conv-mark--working { color: var(--chatgpt); }
+.rail .conv-mark--plain { opacity: .55; }
+.rail .conv-mark .spinner { width: 11px; height: 11px; }
+.rail .conv-taskid { font-family: var(--mono); color: var(--muted); font-size: calc(11px * var(--s)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rail .conv-when { display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; min-width: 2.2em;
+  color: var(--muted); font-size: calc(11px * var(--s)); white-space: nowrap; }
+.rail .unread-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--codex); flex: none; }
+.rail .conv-rename { width: 100%; height: var(--conv-row); font-size: calc(13px * var(--s)); padding: 0 8px; }
+
+/* The row's ⋯ takes the timestamp's place on hover or focus, inside the row, so nothing shifts. Always shown on touch. */
+.rail .conv-more { position: absolute; right: 4px; top: 0; bottom: 0; display: inline-grid; place-items: center;
+  height: auto; min-width: 24px; min-height: 24px; padding: 0 6px; visibility: hidden; }
+.rail .convs li:is(:hover, :focus-within, .menu-open) .conv-more,
+.rail .convs li:has(.conv[aria-current]) .conv-more { visibility: visible; }
+.rail .convs li:is(:hover, :focus-within, .menu-open) .conv-when,
+.rail .convs li:has(.conv[aria-current]) .conv-when { visibility: hidden; }
+@media (hover: none) {
+  .rail .conv-more { visibility: visible; }
+  .rail .conv { padding-right: 32px; }
+}
+
+/* Menus (row actions, sort and filter). */
+.conv-dropdown .ant-dropdown-menu { min-width: 180px; max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain; font-size: 13px; }   /* long Move to lists scroll inside the window */
+.conv-dropdown .ant-dropdown-menu-item-group-title { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+
+/* Task links and run settings shown in chat message headers. */
+.active-task-links { display: inline-flex; min-width: 0; max-width: 100%; align-items: center; gap: 2px; }
+.active-task-links .control-menu { display: flex; flex-wrap: wrap; gap: 4px; }
+.agent-task { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted); padding: 1px 5px; border: 1px solid var(--border); border-radius: 4px; }
+.run-configuration { min-width: 0; max-width: 100%; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.rail .session-count { margin-top: 6px; padding: 8px 8px 2px; border-top: 1px solid var(--border); font-size: calc(11px * var(--s)); }
+
+/* Footer: Usage, Settings, Help in three equal columns. */
+.rail-utilities { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: calc(48px * var(--s));
+  margin-top: 8px; border-top: 1px solid var(--border); }
+.rail-utilities .nav { display: grid; justify-items: center; align-content: center; gap: 3px; height: 100%; min-height: 0; padding: 0;
+  font-size: calc(11.5px * var(--s)); color: var(--muted); }
+.rail-utilities .nav svg { width: calc(18px * var(--s)); height: calc(18px * var(--s)); }
+.rail-utilities .nav:is(:hover, :focus-visible) { color: var(--codex); }
+.rail-utilities .nav.on { background: none; color: var(--text); }
+
+/* Short windows: tighter rows and a smaller logo first, then icon-only footer labels. */
+@media (max-height: 820px) {
+  .rail { --row: calc(28px * var(--s)); --conv-row: calc(27px * var(--s)); --section-gap: 10px; }
+  .rail .brand .mads-logo { width: 64px; height: 64px; }
+  .rail .brand { padding-bottom: 6px; }
+}
+@media (max-height: 760px) {
+  .rail .brand .mads-logo { width: 48px; height: 48px; }
+  .rail .proj { margin-bottom: 6px; }
+  .rail .proj-name .ant-select-selector { height: calc(30px * var(--s)) !important; }
+}
+@media (max-height: 640px) {
+  .rail { --row: calc(26px * var(--s)); --conv-row: max(24px, calc(25px * var(--s))); --section-gap: 6px; }
+  .rail .brand .mads-logo { width: 48px; height: 48px; }
+  .rail-utilities { height: calc(34px * var(--s)); }
+  .rail .rail-utilities .nav { font-size: 0; gap: 0; }
+}
+/* Narrow sidebars (the 190–210px window widths). */
+@media (min-width: 721px) and (max-width: 1180px) {
+  .rail { --rail-pad: 8px; }
+  .rail .rail-main .nav { font-size: calc(13px * var(--s)); }
+  .rail .conv-find kbd { display: none; }
+}
+@media (max-width: 720px) {
+  .rail:has(.workspace-top) { padding-top: 0; }
+  .workspace-top { min-height: 0; padding: 0; }
+  .workspace-top:has(.app-back) { height: 38px; }
+  .workspace-top .app-back { top: 3px; }
+}
+/* Sidebar navigation stays left-aligned whether it is a native or an antd button (antd centers its content). */
+.rail .nav, .rail .nav.ant-btn { justify-content: flex-start; text-align: left; }
+/* Footer utilities: three equal columns, icon centered above its label (overrides the left-aligned nav rule). */
+.rail .rail-utilities .nav, .rail .rail-utilities .nav.ant-btn { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 3px; width: 100%; padding: 0; }
+/* antd Buttons center their content; rail rows (agents, sessions, tasks) stay left-aligned. */
+.rail .agent-task.ant-btn, .rail .session-row .ant-btn { justify-content: flex-start; text-align: left; }
+
+/* Multi-select (ConversationList.tsx): a compact bar above the list while rows are selected, and a clear row highlight. */
+.rail .conv-bulk { display: flex; flex-wrap: nowrap; align-items: center; padding: 0 8px 4px; font-size: calc(12px * var(--s)); }
+.rail .conv-bulk-count { font-weight: 600; margin-right: 4px; white-space: nowrap; }
+.rail .conv.picked { background: color-mix(in srgb, var(--codex) 24%, var(--panel)); }
+.rail .conv.picked:hover { background: color-mix(in srgb, var(--codex) 30%, var(--panel)); }
+.rail .conv.picked .conv-mark { color: var(--codex); opacity: 1; }
+/* Selected rows read as selected, not as a status color; antd's hover turns Button text green, so pin it. */
+.rail .conv.ant-btn, .rail .conv.ant-btn:hover, .rail .conv.ant-btn:focus, .rail .conv.ant-btn:active { color: var(--text); }
+.rail .conv.picked, .rail .conv.picked:hover { background: color-mix(in srgb, var(--codex) 28%, var(--panel)); box-shadow: inset 2px 0 var(--codex); }
+.rail .conv.picked .conv-mark { color: inherit; opacity: .8; }
+
+.rail .rail-main .nav, .rail .conv { height: auto; }
+.rail .conv { height: var(--conv-row); }
+.rail .proj-name { max-width: 100%; }
+.rail .nav:enabled:hover { background: var(--hover); color: var(--text); }
+.rail .conv-more.ant-btn, .rail .new-conversation.ant-btn { border: none; background: none; box-shadow: none; color: var(--muted); }
+.rail .conv-more.ant-btn:hover, .rail .new-conversation.ant-btn:hover { color: var(--text); background: var(--hover); }
+@container rail (max-width: 205px) {
+  .rail .conv-taskid { display: none; }
+  .rail .conv { grid-template-columns: 16px minmax(0, 1fr) auto; }
+  .rail .section { padding-inline: 3px; letter-spacing: 0; }
+}
+
+.draft-label { color: var(--warn); font-weight: 700; margin-inline-end: 3px; }

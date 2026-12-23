@@ -1,0 +1,360 @@
+.mads-workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  flex: 0 1 475px;
+  max-height: 55vh;
+  container: workspace / inline-size;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.ws-tab-row { display: flex; flex: 0 0 42px; border-bottom: 1px solid var(--border); }
+.ws-toggle-details { display: none; border: 0; background: transparent; color: var(--codex); white-space: nowrap; padding-inline: 10px; }
+.ws-tabs {
+  display: flex;
+  flex: 1; overflow-x: auto;
+  align-items: stretch;
+  gap: 4px;
+  padding: 0 10px;
+}
+.ws-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  background: transparent;
+  white-space: nowrap;
+}
+/* Keep the tab names visible when the session has both jobs and reviews. */
+@container workspace (max-width: 48em) {
+  .ws-tabs button { gap: 4px; padding-inline: 6px; }
+  .ws-tabs button > .icon { display: none; }
+}
+.ws-tabs button[aria-selected=true] {
+  color: var(--text);
+  border-color: var(--codex);
+  font-weight: 600;
+}
+.ws-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
+.ws-runhead {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  align-items: center;
+  padding: 5px 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.ws-runhead > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  font-size: .92em;
+}
+.ws-runhead button {
+  flex: none;
+  align-self: center;
+  margin: 0;
+  line-height: 1.2;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.ws-state { display: inline-flex; align-items: center; gap: 5px; }
+.ws-warn { color: var(--warn); }
+/* Fill a user-sized pane from the tabs to the splitter. The body scrolls
+   when the natural height of the desks exceeds the selected height. */
+.ws-desk-layout, .ws-desks {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-width: 0;
+}
+.ws-desks { container: desks / inline-size; }
+.ws-desk-grid { flex: 1 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.ws-desk + .ws-desk { border-inline-start: 1px solid var(--border); }
+.ws-body:has(.ws-desk-layout) { padding: 10px 0; }
+.ws-body:has(.ws-desk-layout) > :not(.ws-desk-layout), .ws-waitstrip { margin-inline: 12px; }
+.ws-desk-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@container desks (max-width: 620px) {
+  .ws-desk-grid, .ws-desk-grid:has(> :nth-child(3)) { grid-template-columns: minmax(0,1fr); }
+  .ws-desk + .ws-desk { border-inline-start: 0; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+}
+.ws-desk-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.ws-lead-tag { padding: 0 6px; border: 1px solid var(--border); border-radius: 999px; }
+.ws-desk-done .ws-desk-title, .ws-desk-done .ws-activity, .ws-desk-idle .ws-desk-title { opacity: .7; }
+.ws-desk-idle .ws-desk-title { font-weight: 400; color: var(--muted); }
+.ws-plan, .ws-review, .ws-timeline, .ws-empty {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  min-width: 0;
+}
+.ws-desk { padding: 0 14px; display: flex; flex-direction: column; gap: 5px; }
+.ws-desk header, .ws-review header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.ws-agent {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.ws-agent-claude { color: var(--claude); }
+.ws-agent-codex { color: var(--codex); }
+.ws-agent-gpt { color: var(--gpt); }
+.ws-agent-copilot { color: var(--copilot); }
+.ws-agent-chatgpt { color: var(--chatgpt); }
+.ws-desk-status { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .85em; }
+.ws-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--muted); }
+.ws-dot.ws-pulse { background: var(--chatgpt); animation: ws-pulse 1.6s ease-in-out infinite; }
+@keyframes ws-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .ws-dot.ws-pulse { animation: none; } }
+.ws-desk-title { font-weight: 600; }
+.ws-activity { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.ws-elapsed { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .88em; }
+.ws-desk :is(.ws-desk-meta,.ws-activity,.ws-desk-body):empty { display: none; }
+.ws-desk-meta, .mads-workspace small, .ws-desk-body { color: var(--muted); font-size: .86em; }
+.ws-desk-body { margin-top: 4px; padding-top: 5px; border-top: 1px solid var(--border); color: var(--muted); font-size: .86em; }
+.ws-body-task { display: flex; flex-direction: column; gap: 2px; }
+.ws-body-files { list-style: none; margin: 0; padding: 0; }
+.ws-body-files li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-body-reply { margin: 4px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ws-desk-lead .ws-body-reply { -webkit-line-clamp: 6; }
+.ws-waitstrip { display: flex; flex-wrap: wrap; gap: 6px; }
+.ws-wait { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; width: 100%; padding: 6px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: .86em; color: var(--muted); }
+.ws-plan, .ws-timeline { padding: 12px; }
+.ws-plan header { display: flex; flex-direction: column; gap: 4px; }
+.ws-plan ul, .ws-timeline ol { margin: 8px 0 0; padding: 0; list-style: none; }
+.ws-plan-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) minmax(60px, auto);
+  gap: 8px;
+  align-items: start;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  min-height: 44px;
+}
+.ws-plan-row small, .ws-timeline li small { display: block; }
+.ws-plan-row > .icon { margin-top: 3px; color: var(--muted); }
+.ws-item-superseded { color: var(--muted); }
+.ws-item-superseded .ws-text-link, .ws-item-superseded .ws-step-title > span:first-child { text-decoration: line-through; }
+.ws-steps { margin-top: 12px; }
+.ws-steps small { display: block; }
+.ws-steps .ant-tag { margin: 2px 0 4px; }
+.ws-steps .ant-steps-item-description { color: var(--muted); }
+.ws-plan .ant-progress { margin: 10px 0 0; }
+.ws-plan-status { text-align: right; font-size: .87em; }
+.ws-text-link {
+  display: inline;
+  text-align: left;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--codex);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ws-text-link:hover { text-decoration: underline; }
+.ws-text-link small { margin-right: 6px; }
+.ws-review { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.ws-review header { justify-content: flex-start; }
+.ws-review header > .icon { color: var(--chatgpt); }
+.ws-review header .ws-agent { margin-left: auto; }
+.ws-review.ws-returned header > .icon { color: var(--warn); }
+.ws-review-target { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ws-review details { border-top: 1px solid var(--border); padding-top: 6px; }
+.ws-review summary { cursor: pointer; color: var(--codex); }
+.ws-review pre { max-height: 200px; overflow: auto; white-space: pre-wrap; background: var(--bg); margin: 8px 0 0; padding: 8px; border-radius: 6px; }
+.ws-findings { display: grid; gap: 6px; }
+.ws-findings > div { display: grid; grid-template-columns: minmax(76px, auto) minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--border); }
+.ws-severity { font-weight: 600; font-size: .85em; }
+.ws-blocking { color: var(--danger); }
+.ws-advisory { color: var(--warn); }
+.ws-review-history { margin-top: 8px; }
+.ws-timeline { overflow-x: hidden; }
+.ws-timeline .ant-timeline { margin-top: 12px; }
+.ws-timeline .ant-timeline.ant-timeline .ant-timeline-item .ant-timeline-item-content { color: var(--text); }
+/* Narrow time column on the left instead of antd's 50/50 split. */
+.ws-timeline .ant-timeline.ant-timeline .ant-timeline-item .ant-timeline-item-label { width: 64px; text-align: right; }
+.ws-timeline .ant-timeline.ant-timeline .ant-timeline-item .ant-timeline-item-tail, .ws-timeline .ant-timeline.ant-timeline .ant-timeline-item .ant-timeline-item-head, .ws-timeline .ant-timeline.ant-timeline .ant-timeline-item .ant-timeline-item-head-custom { inset-inline-start: 80px; }
+.ws-timeline .ant-timeline.ant-timeline .ant-timeline-item .ant-timeline-item-content { inset-inline-start: 80px; width: calc(100% - 96px); }
+.ws-timeline time { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; font-size: .87em; }
+.ws-timeline small { display: block; color: var(--muted); }
+.ws-timeline .ws-agent { margin-right: 6px; vertical-align: middle; }
+.ws-tl-dot { display: inline-flex; color: var(--muted); background: var(--card); }
+.ws-tl-dot-started { color: var(--codex); }
+.ws-tl-dot-finished { color: var(--chatgpt); }
+.ws-tl-dot-failed { color: var(--danger); }
+.ws-tl-dot-approval { color: var(--warn); }
+.ws-tl-dot-job { color: var(--gpt); }
+.ws-tl-dot-boundary { color: var(--codex); }
+.ws-boundary { color: var(--codex); }
+.ws-timeline-new { background: color-mix(in srgb, var(--codex) 7%, transparent); border-radius: 6px; padding: 0 6px; }
+.ws-spin { animation: ws-spin 1s linear infinite; color: var(--codex); }
+@keyframes ws-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ws-spin { animation: none; } }
+.ws-empty { color: var(--muted); padding: 20px 12px; text-align: center; grid-column: 1/-1; }
+.ws-error { margin: 0; color: var(--warn); }
+@container workspace (max-width: 799px) {
+}
+@container workspace (max-width: 560px) {
+  .ws-body { padding: 10px; }
+  .ws-tabs { padding: 0 4px; }
+  .ws-tabs button { padding: 0 8px; gap: 4px; }
+  .ws-plan-row { grid-template-columns: 16px minmax(0, 1fr); }
+  .ws-plan-row time { grid-column: 2; }
+  .ws-plan-status { grid-column: 2; text-align: left; }
+  .ws-findings > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+
+/* Cards fit their content: text wraps instead of being cut off, and the workspace area scrolls when the cards need more room. */
+.ws-desk { line-height: 1.4; min-width: 0; }
+.ws-desk-title, .ws-activity, .ws-desk-meta, .ws-body-task, .ws-body-reply { overflow-wrap: anywhere; }
+.ws-desk-title > * { text-align: left; }
+.ws-activity { min-height: 1.4em; }
+/* What the agent put in its details block (a longer account than the chat message), and the lead's short question. */
+.ws-details { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); font-size: .9em; overflow-wrap: anywhere; }
+.ws-details > :first-child { margin-top: 0; }
+.ws-details p, .ws-details ul, .ws-details ol { margin: .3em 0; }
+.ws-details pre { overflow: auto; max-width: 100%; }
+/* Pending decisions, a MADS notice line, code samples and thumbnails on a workstation card. */
+.ws-notice { display: flex; align-items: baseline; gap: 6px; font-size: .86em; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ws-notice .ws-dot { flex: none; }
+.ws-body-files li { display: flex; gap: 8px; align-items: baseline; }
+.ws-body-files li > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ws-show-change { flex: none; font-size: .9em; }
+.ws-sample { margin: 4px 0 0; }
+.ws-sample figcaption { font-size: .9em; }
+.ws-sample pre { margin: 2px 0 0; max-height: 7em; overflow: auto; font-size: .9em; }
+.ws-thumbs { display: flex; gap: 4px; margin-bottom: 4px; }
+.ws-thumb { flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 5px; overflow: hidden; background: var(--bg); cursor: pointer; }
+.ws-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Reviews: one collapsible group, each finding clamped to a few lines. */
+.ws-reviews > summary { cursor: pointer; font-weight: 600; padding: 6px 2px; }
+.ws-reviews { display: grid; gap: 8px; }
+.ws-finding { cursor: pointer; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ws-finding-full { display: block; -webkit-line-clamp: unset; overflow: visible; }
+/* Card middle scrolls; the footer (what the last turn used, plan usage) stays at the bottom. */
+.ws-desk-main { flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px; }
+.ws-desk-foot { flex: none; display: grid; gap: 4px; padding-top: 6px; border-top: 1px solid var(--border); }
+.ws-turn-report { color: var(--muted); font-size: .82em; line-height: 1.35; overflow-wrap: anywhere; }
+.ws-usage { display: grid; gap: 1px; }
+.ws-usage-title { font-size: .78em; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+.ws-usage .meter { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 2.8em; align-items: center; column-gap: 8px; margin: 0; font-size: .82em; }
+.ws-usage .meter-head { display: contents; }
+.ws-usage .meter-head > span:last-child { grid-column: 3; grid-row: 1; text-align: right; }
+.ws-usage .meter-head > span:last-child:has(.meta) { grid-column: 2 / 4; white-space: normal; }
+.ws-usage .bar { grid-column: 2; grid-row: 1; margin: 0; }
+.ws-stop { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--danger); }
+.ws-stop:is(:hover, :focus-visible):not(:disabled) { background: color-mix(in srgb, var(--danger) 15%, transparent); }
+.ws-outcome { stroke-width: 1.7; color: var(--codex); }
+.ws-outcome-approved { color: var(--ok); }
+.ws-outcome-changes { color: var(--warn); }
+.ws-tab-count { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: 9px; background: color-mix(in srgb, var(--muted) 25%, transparent); color: var(--text); font-size: .78em; font-weight: 600; }
+
+/* Task checklists (read-only): one card per In progress task. */
+.ws-task-checklist + .ws-task-checklist { margin-top: 10px; }
+.ws-checks { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.ws-checks li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; }
+.ws-checks li.done > span:not(.sr-only) { color: var(--muted, inherit); text-decoration: line-through; }
+
+.ws-desk header { gap: 4px 8px; }
+.ws-desk-title .ws-text-link { color: var(--text); }
+.ws-desk-title .ws-text-link:is(:hover,:focus-visible) { color: var(--codex); }
+.ws-desk-foot:empty, .ws-desk-idle .ws-desk-main:empty { display: none; }
+.ws-desk-foot > .meta { font-size: .82em; }
+@container workspace (max-width: 34rem) {
+  .ws-tabs button > svg { display: none; }
+  .ws-tabs button { padding-inline: 6px; font-size: .9rem; }
+}
+
+.ws-desk-body .ws-text-link { min-height: 24px; }
+
+.ws-desk .ws-needed, .ws-desk .ws-decision {
+  background: none; border: 0; padding: 0; color: var(--warn); text-align: start; cursor: pointer;
+}
+.ws-desk .ws-needed { font-weight: 800; min-height: 24px; }
+.ws-body:has(.ws-decision) { padding-block: 7px; }
+.ws-desk .ws-decision { width: 100%; min-height: 24px; overflow-wrap: anywhere; }
+.ws-decision .ws-short { display: none; }
+.ws-decision :is(.ws-short, .ws-long)::after { content: '\00a0→'; }
+.ws-decision .ws-request-note { display: block; color: var(--muted); font-size: .9em; }
+.ws-desk :is(.ws-needed, .ws-decision):hover { text-decoration: underline; }
+.ws-quiet .ws-desk { gap: 2px; }
+.ws-quiet .ws-desk-foot { border-top: 0; padding-top: 3px; }
+.ws-quiet .ws-desk-main:empty, .ws-desk-body:empty { display: none; }
+@container desks (max-width: 52rem) {
+  .ws-desk { padding-inline: 9px; }
+  .ws-quiet .ws-lead-tag { display: none; }
+  .ws-quiet .ws-desk header { gap: 3px 6px; }
+  .ws-usage-title { letter-spacing: 0; }
+}
+.ws-quiet .ws-desk-foot { margin-top: auto; }
+.ws-desk .ws-usage-title, .ws-desk .ws-usage .meter, .ws-desk .ws-desk-meta { font-size: .86em; }
+
+/* At laptop height keep the current action and the allowance in the same view.
+   The full message remains in chat and file changes stay expandable here. */
+@media (max-height: 800px) {
+  .ws-body:has(.ws-desk-layout) { padding-block: 6px; }
+  .ws-desk { gap: 2px; }
+  .ws-desk-body { margin: 0; padding-top: 0; border-top: 0; }
+  .ws-desk-lead .ws-body-reply { margin-top: 0; -webkit-line-clamp: 1; }
+  .ws-desk-foot { padding-top: 3px; }
+  .ws-desk-main { gap: 1px; }
+}
+
+/* Keep the decision links above the fold. Expanded details stay scrollable
+   and retain the same font scale, task actions and change previews. */
+@media (max-height: 800px) {
+  .mads-workspace:has(.ws-decision) .ws-toggle-details { display: block; }
+  .ws-body.ws-expanded:has(.ws-decision) { padding-block: 5px; }
+  .ws-body:not(.ws-expanded):has(.ws-decision) {
+    .ws-desk-body, .ws-details, .ws-desk-meta, .ws-turn-report { display: none; }
+    .ws-desk:has(.ws-decision) .ws-desk-title { display: none; }
+    .ws-desk:has(.ws-decision) .ws-activity { font-size: .9em; color: var(--muted); }
+    .ws-desk-title > * { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: block; }
+    .ws-desk-foot { margin-top: auto; }
+  }
+}
+@media (max-height: 660px) {
+  .mads-workspace:has(.ws-desk-grid:not(.ws-quiet)) .ws-toggle-details { display: block; }
+  .ws-body:not(.ws-expanded):has(.ws-desk-grid:not(.ws-quiet)) {
+    .ws-desk-body, .ws-details, .ws-desk-meta, .ws-turn-report, .ws-desk:has(.ws-decision) .ws-activity { display: none; }
+    .ws-desk-title > * { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .ws-request-note, .ws-elapsed, .ws-lead-tag, .ws-decision .ws-long { display: none; }
+    .ws-decision .ws-short { display: inline; }
+    .ws-desk header { flex-wrap: nowrap; gap: 3px; }
+    .ws-desk-who .ws-agent { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ws-desk-who .ws-agent svg { vertical-align: middle; margin-right: 4px; }
+    .ws-desk-status { flex: none; gap: 3px; }
+    .ws-desk-title + .ws-desk-main .ws-activity { display: none; }
+    .ws-desk-foot { border: none; }
+    .ws-desk { line-height: 1.28; }
+  }
+}

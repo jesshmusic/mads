@@ -1,0 +1,11 @@
+.help-guide { width: min(100%, 50rem); margin: 0 auto; padding: clamp(1rem, 4vw, 3rem); line-height: 1.55; }
+.help-guide header, .help-guide footer { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.help-guide header { justify-content: space-between; }
+.help-guide input { width: 100%; margin: 1rem 0; }
+.help-guide details { border-bottom: 1px solid var(--border); }
+.help-guide summary { font-weight: 600; padding: .85rem .25rem; cursor: pointer; }
+.help-guide summary:hover, .help-guide details[open] summary { color: var(--codex); }
+.help-guide small { color: var(--muted); font-weight: 400; margin-inline-start: .75rem; display: inline-block; }
+.help-guide p, .help-guide blockquote { margin: 0 1.25rem 1rem; }
+.help-guide blockquote { border-inline-start: 3px solid var(--codex); padding-inline-start: 1rem; color: var(--muted); }
+.help-guide footer { margin-top: 1.5rem; }

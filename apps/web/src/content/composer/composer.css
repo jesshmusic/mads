@@ -1,0 +1,67 @@
+/* Live-Markdown composer. Uses the app theme variables so it follows html[data-theme] in both themes; the surface is
+   transparent like the borderless textarea it replaces (font, size and line height are inherited from the app). */
+.mads-composer { flex: 1 1 auto; min-width: 0; --composer-line: 1.5em; }
+.mads-composer .cm-editor { background: transparent; color: var(--text); font: inherit; outline: none; }
+.mads-composer .cm-editor.cm-focused { outline: none; }
+.mads-composer .cm-scroller { font: inherit; line-height: 1.5; overflow-y: auto; overflow-x: hidden;
+  max-height: calc(var(--composer-max-rows, 8) * var(--composer-line) + 10px); scrollbar-width: thin; }
+.mads-composer .cm-content { padding: 5px 11px; min-height: calc(var(--composer-min-rows, 1) * var(--composer-line) + 10px);
+  caret-color: var(--text); white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; }
+.mads-composer .cm-line { padding: 0; }
+.mads-composer .cm-placeholder { color: var(--muted); opacity: 1; }
+.mads-composer .cm-content ::selection, .mads-composer .cm-content::selection { background: color-mix(in srgb, var(--codex) 35%, transparent); }
+.mads-composer[data-mode="source"] .cm-content { font-family: var(--mono); font-size: .93em; }
+
+/* Delimiters and muted syntax (visible only while revealed) */
+.mads-composer .cm-md-delim, .mads-composer .cm-md-fence-mark, .mads-composer .cm-md-table-delim, .mads-composer .cm-md-url { color: var(--muted); font-weight: 400; font-style: normal; text-decoration: none; }
+.mads-composer .cm-md-listmark { color: var(--muted); }
+
+/* Inline */
+.mads-composer .cm-md-strong { font-weight: 700; }
+.mads-composer .cm-md-em { font-style: italic; }
+.mads-composer .cm-md-strike { text-decoration: line-through; }
+.mads-composer .cm-md-code { font-family: var(--mono); font-size: .92em; background: var(--card); border-radius: 4px; padding: 0 3px; }
+.mads-composer .cm-md-link { color: var(--codex); text-decoration: underline; text-underline-offset: 2px; }
+.mads-composer .cm-md-image { color: var(--muted); }
+
+/* Headings (sizes match the message renderer; compact line spacing) */
+.mads-composer .cm-md-h1, .mads-composer .cm-md-h2, .mads-composer .cm-md-h3, .mads-composer .cm-md-h4, .mads-composer .cm-md-h5, .mads-composer .cm-md-h6 { font-weight: 700; line-height: 1.3; }
+.mads-composer .cm-md-h1 { font-size: 1.4em; }
+.mads-composer .cm-md-h2 { font-size: 1.25em; }
+.mads-composer .cm-md-h3 { font-size: 1.12em; }
+.mads-composer .cm-md-h4, .mads-composer .cm-md-h5, .mads-composer .cm-md-h6 { font-size: 1em; }
+
+/* Quote, lists, tasks */
+.mads-composer .cm-md-quote { border-left: 3px solid var(--border); padding-left: 10px; color: var(--muted); }
+.mads-composer .cm-md-bullet { display: inline-block; width: 1em; text-align: center; color: var(--muted); }
+.mads-composer .cm-md-check { display: inline-block; width: .95em; height: .95em; margin: 0 .45em 0 .1em; vertical-align: -.12em; cursor: pointer;
+  border: 1.5px solid var(--muted); border-radius: 3px; position: relative; }
+.mads-composer .cm-md-check.cm-md-checked { background: var(--primary); border-color: var(--primary); }
+.mads-composer .cm-md-check.cm-md-checked::after { content: ""; position: absolute; left: 28%; top: 6%; width: 28%; height: 55%; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.mads-composer .cm-md-done { color: var(--muted); }
+
+/* Code blocks (fence lines stay visible but muted) */
+.mads-composer .cm-md-fence { font-family: var(--mono); font-size: .92em; background: var(--card); padding: 0 8px; }
+.mads-composer .cm-md-fence-first { border-radius: 6px 6px 0 0; padding-top: 2px; }
+.mads-composer .cm-md-fence-last { border-radius: 0 0 6px 6px; padding-bottom: 2px; }
+.mads-composer .cm-md-fence-first.cm-md-fence-last { border-radius: 6px; }
+
+/* Tables: aligned monospace, delimiter row muted */
+.mads-composer .cm-md-table { font-family: var(--mono); font-size: .92em; white-space: pre-wrap; }
+.mads-composer .cm-md-table-head { font-weight: 700; }
+
+/* Horizontal rule: a drawn line while the source text is transparent */
+.mads-composer .cm-md-hr { border-bottom: 1px solid var(--border); line-height: .7; }
+.mads-composer .cm-md-hr-text { color: transparent; }
+
+/* Formatting toolbar */
+.composer-format-pop { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr)); gap: 2px; margin-top: 4px; }
+.composer-format-pop button { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 8px; border: 0; background: none; color: inherit; border-radius: 6px; cursor: pointer; text-align: left; }
+.composer-format-pop button:hover, .composer-format-pop button:focus-visible { background: color-mix(in srgb, var(--text) 10%, transparent); }
+.composer-format-pop .kbd { color: var(--muted); font-size: .85em; white-space: nowrap; }
+.composer-format-pop .wide { grid-column: 1 / -1; border-top: 1px solid var(--border); margin-top: 2px; border-radius: 0 0 6px 6px; }
+.composer-format-trigger { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: none; min-height: 32px; }
+.composer-format-trigger svg:last-child { margin-left: auto; }
+.composer-format-trigger[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
+.attachment-menu:has(.composer-format-pop) { width: min(36rem, calc(100vw - 3rem)); }
+.attachment-menu .shared-files button { white-space: normal; height: auto; overflow-wrap: anywhere; }

@@ -13,9 +13,6 @@ One group chat for you and your coding agents, on your own computer.
 
 </div>
 
-> [!NOTE]
-> **The source code is not here yet.** MADS is finished enough to use every day, and its code is being prepared for release. Until then you can read about it, report ideas and follow along. Choose **Watch → Custom → Releases** to hear when it arrives.
-
 ![A MADS chat in which one agent hands work to another](docs/images/chat.png)
 
 ## Why MADS
@@ -72,7 +69,38 @@ MADS has no server of its own. The app listens only on your computer (`127.0.0.1
 
 - Windows 10 or 11. macOS and Linux are not tested.
 - At least one of the agents above.
-- Node.js 24.11 or later, only if you build MADS yourself.
+- Node.js 24.11 or later, to build it.
+
+## Run it from source
+
+There is no ready-made installer to download yet, so for now you build MADS yourself.
+
+```
+npm install
+npm run build:web
+npm start
+```
+
+Open the one-time link it prints.
+
+To build the Windows installer, which is written to `dist-desktop`:
+
+```
+npm run build:web
+cd apps/desktop
+npm install
+npm run dist
+```
+
+## How it is built
+
+| Folder | What it is |
+| --- | --- |
+| `apps/broker` | The local service: conversations, agents, permissions and storage (TypeScript on Node, SQLite) |
+| `apps/web` | The screens (React) |
+| `apps/desktop` | The Windows app (Electron) |
+
+Libraries and their licenses are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## MADS and MADS Pro
 
@@ -83,6 +111,10 @@ Everything described on this page is in MADS, which is free. **MADS Pro**, in pr
 - **Found a bug or have an idea?** [Open an issue](../../issues/new/choose).
 - **Want to change something?** Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Found a security problem?** Please [report it privately](../../security/advisories/new), not in an issue.
+
+## License
+
+MADS is open source under the [Apache License 2.0](LICENSE). You can use, change and share it, also commercially. The license does not cover the MADS name and logo, so please give your own version another name.
 
 ---
 

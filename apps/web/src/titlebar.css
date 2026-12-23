@@ -1,0 +1,27 @@
+/* The desktop app's title bar (TitleBar.tsx). The page is the whole window: the bar is the drag area, its buttons are
+   not, and the system's window buttons sit over its right end (Windows, Linux) or the traffic lights at its left (macOS). */
+:root[data-frame] { --titlebar-h: 44px; }   /* matches BAR_H in apps/desktop/main.cjs */
+:root[data-frame] .app { height: calc(100vh - var(--titlebar-h)); padding-top: 0; border-top: 1px solid var(--border); }
+.titlebar { display: flex; align-items: center; gap: 8px; height: var(--titlebar-h); padding: 0 8px; background: var(--bg);
+  color: var(--muted); font-size: calc(13px * var(--scale, 1)); user-select: none; -webkit-app-region: drag; app-region: drag; }
+:root[data-frame="overlay"] .titlebar { padding-right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 140px))); }
+:root[data-frame="inset"] .titlebar { padding-left: 80px; }
+.titlebar button { -webkit-app-region: no-drag; app-region: no-drag; }
+.titlebar-menu { width: 32px; height: 28px; }
+.titlebar-brand { font-weight: 600; color: var(--text); letter-spacing: .02em; }
+.titlebar-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.titlebar-title::before { content: "·"; margin-right: 8px; }
+.titlebar { position: relative; z-index: 60; }
+.titlebar-space { flex: 1; align-self: stretch; }
+.titlebar-actions { display: flex; align-items: center; margin-right: 6px; -webkit-app-region: no-drag; app-region: no-drag; }
+.titlebar-actions:empty { display: none; }
+.titlebar .topic-actions { gap: 2px; }
+.titlebar .topic-actions > button, .titlebar .topic-actions .attention > button { height: 30px; min-width: 32px; }
+.titlebar .topic-actions svg { width: 18px; height: 18px; }
+
+/* The session header, with its actions in the title bar: a compact title. */
+:root[data-frame] .chat-topic { padding: 6px 16px; flex: none; min-height: 42px; }
+.chat-topic h1 { font-size: calc(16px * var(--scale, 1)); }
+
+/* Below the desktop title bar: notices held inside the window at any zoom. */
+:root[data-frame] .top-toasts { top: calc(var(--titlebar-h) + 8px); }

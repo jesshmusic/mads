@@ -1,0 +1,67 @@
+{
+  "name": "multi-agent-studio-desktop",
+  "productName": "MADS",
+  "version": "0.2.4",
+  "description": "Multi-Agent Studio standalone app",
+  "author": "Multi-Agent Studio",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "prepare-runtime": "node prepare-runtime.cjs",
+    "dist": "node prepare-runtime.cjs && electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "dev.multiagentstudio.app",
+    "productName": "MADS",
+    "directories": {
+      "output": "../../dist-desktop"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "provider-login.cjs",
+      "package.json",
+      "build/icon-256.png"
+    ],
+    "extraResources": [
+      {
+        "from": "../broker/src",
+        "to": "broker/apps/broker/src"
+      },
+      {
+        "from": "build/broker-package.json",
+        "to": "broker/package.json"
+      },
+      {
+        "from": "../web/dist",
+        "to": "web"
+      },
+      {
+        "from": "build/runtime",
+        "to": "runtime"
+      }
+    ],
+    "asar": true,
+    "afterPack": "./afterPack.cjs",
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon-256.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "include": "build/installer.nsh",
+      "createDesktopShortcut": true,
+      "shortcutName": "MADS",
+      "uninstallDisplayName": "MADS"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "madsEdition": "free",
+  "license": "Apache-2.0"
+}

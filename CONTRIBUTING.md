@@ -2,9 +2,6 @@
 
 Thank you for helping. Bug reports, ideas, documentation and code are all welcome, and you don't need to be an expert.
 
-> [!NOTE]
-> The source code and its license are not published yet. For now, please contribute with issues and with corrections to these pages. The sections about code apply once the code is here.
-
 ## Where to start
 
 | You want to | Do this |
@@ -78,7 +75,7 @@ This project is about agents, so of course you may use them. You are still the a
 
 ## License of contributions
 
-Your contribution is provided under the same license as the repository, and you confirm that you have the right to provide it. MADS Pro is built on this code, so accepted contributions can also be part of Pro.
+Your contribution is provided under the same license as the repository, the [Apache License 2.0](LICENSE), and you confirm that you have the right to provide it. MADS Pro is built on this code, so accepted contributions can also be part of Pro.
 
 ## Be kind
 

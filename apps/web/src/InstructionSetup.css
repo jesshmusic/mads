@@ -1,0 +1,12 @@
+.gsetup-choices { border: 0; padding: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.gsetup-choice { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); cursor: pointer; }
+.gsetup-choice.on { border-color: var(--primary); box-shadow: inset 3px 0 0 var(--primary); }
+.gsetup-choice input { margin-top: 4px; flex: none; }
+.gsetup-choice:focus-within { outline: 2px solid var(--primary); outline-offset: 1px; }
+.gsetup-why { display: block; margin-top: 2px; overflow-wrap: anywhere; }
+.gsetup-rec { margin-inline-start: 6px; }
+.gsetup-detail { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+.gsetup-detail > summary, .gsetup-detail details > summary { cursor: pointer; }
+.gsetup-text { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; font-size: calc(13px * var(--scale, 1)); max-height: 260px; overflow-y: auto; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+.gsetup .pmem-banner { margin: 8px 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

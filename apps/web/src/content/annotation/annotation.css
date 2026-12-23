@@ -1,0 +1,34 @@
+/* Annotation editor layout; uses the app theme variables so light and dark both work. */
+.ann-root { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; background: var(--bg); color: var(--text); outline: none; font-size: 13px; position: relative; }
+.ann-top, .ann-bottom { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: var(--panel); border-color: var(--border); flex-wrap: wrap; }
+.ann-top { border-bottom: 1px solid var(--border); }
+.ann-bottom { border-top: 1px solid var(--border); gap: 10px; }
+.ann-name { font-weight: 600; max-width: 28ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 6px; }
+.ann-spacer { flex: 1; }
+.ann-main { flex: 1; min-height: 0; display: flex; }
+.ann-tools { display: flex; flex-direction: column; gap: 4px; padding: 6px; background: var(--panel); border-right: 1px solid var(--border); overflow-y: auto; }
+.ann-stage { position: relative; flex: 1; min-width: 0; overflow: hidden; touch-action: none; background: var(--bg); background-image: repeating-conic-gradient(color-mix(in srgb, var(--text) 5%, transparent) 0% 25%, transparent 0% 50%); background-size: 16px 16px; }
+.ann-stage canvas { display: block; }
+.ann-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 30px; height: 30px; padding: 0 6px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--text); cursor: pointer; font: inherit; }
+.ann-btn:hover:not(:disabled) { background: var(--card); border-color: var(--border); }
+.ann-btn:disabled { opacity: .4; cursor: default; }
+.ann-btn:focus-visible, .ann-swatch:focus-visible, .ann-edit:focus-visible, .ann-root input:focus-visible { outline: 2px solid #2f9bff; outline-offset: 1px; }
+.ann-text-btn { padding: 0 10px; }
+.ann-tool.on { background: var(--card); border-color: #2f9bff; color: #2f9bff; }
+.ann-primary { background: var(--primary); color: #fff; }
+.ann-primary:hover:not(:disabled) { background: var(--primary); filter: brightness(1.12); border-color: transparent; }
+.ann-danger { color: var(--danger); border-color: var(--danger); }
+.ann-banner { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--card); border-bottom: 1px solid var(--border); }
+.ann-banner span { flex: 1; }
+.ann-banner.ann-error { color: var(--danger); }
+.ann-state { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; color: var(--muted); }
+.ann-group { display: flex; align-items: center; gap: 4px; }
+.ann-swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); padding: 0; cursor: pointer; }
+.ann-swatch.on { border-color: #2f9bff; box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px #2f9bff; }
+.ann-custom input { width: 26px; height: 22px; padding: 0; border: 1px solid var(--border); border-radius: 4px; background: var(--card); cursor: pointer; }
+.ann-field { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.ann-field input[type=range] { width: 90px; accent-color: #2f9bff; }
+.ann-check { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); cursor: pointer; }
+.ann-zoom { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
+.ann-edit { position: absolute; z-index: 5; margin: 0; padding: 2px 4px; border: 1px dashed #2f9bff; border-radius: 3px; background: color-mix(in srgb, var(--bg) 80%, transparent); font: 600 16px var(--font-ui, sans-serif); line-height: 1.25; resize: none; overflow: hidden; field-sizing: content; }
+.ann-edit-num { width: 48px; text-align: center; color: var(--text); }

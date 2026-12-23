@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.studio-data/
+*.log
+.env
+.env.*
+coverage/
+out/
+
+# standalone app build output
+dist-desktop/
+apps/desktop/build/runtime/
+apps/desktop/node_modules/
